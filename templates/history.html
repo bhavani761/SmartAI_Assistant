@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartAI - Chat History</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .buttons a,
+        .buttons button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .home {
+            background: #2563eb;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+        .chat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .chat-card h3 {
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        .message {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .ai-message {
+            background: #eff6ff;
+        }
+
+        .date {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .empty {
+            background: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .empty p {
+            margin-top: 12px;
+            color: #64748b;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <h1>📋 SmartAI Chat History</h1>
+
+            <p>View your previous conversations with SmartAI.</p>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <a href="/" class="home">
+                ← Back to Home
+            </a>
+
+            <button class="delete" onclick="deleteHistory()">
+                🗑 Delete All History
+            </button>
+
+        </div>
+
+
+        {% if chats %}
+
+            {% for chat in chats %}
+
+                <div class="chat-card">
+
+                    <h3>💬 Conversation #{{ chat.id }}</h3>
+
+                    <div class="label">
+                        You asked:
+                    </div>
+
+                    <div class="message">
+                        {{ chat.user_message }}
+                    </div>
+
+                    <div class="label">
+                        SmartAI Answer:
+                    </div>
+
+                    <div class="message ai-message">
+                        {{ chat.ai_reply }}
+                    </div>
+
+                    <div class="date">
+                        📅 {{ chat.created_at }}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+
+                <h2>💬 No Chat History Found</h2>
+
+                <p>Start a conversation with SmartAI to see your history here.</p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <script>
+
+        function deleteHistory() {
+
+            const confirmDelete = confirm(
+                "Are you sure you want to delete all chat history?"
+            );
+
+            if (!confirmDelete) {
+                return;
+            }
+
+            fetch("/clear-history", {
+                method: "POST"
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                alert(data.message);
+
+                window.location.reload();
+
+            })
+
+            .catch(error => {
+
+                alert("Unable to delete history!");
+
+                console.error(error);
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

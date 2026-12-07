@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartAI Assistant</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2>🤖 SmartAI</h2>
+
+        <button id="newChat">+ New Chat</button>
+
+        <p>Your Personal AI Assistant</p>
+    </aside>
+
+    <main class="main">
+
+        <header>
+            <h2>SmartAI Assistant</h2>
+            <span>Ask anything. Learn everything.</span>
+        </header>
+
+        <section id="chatBox">
+
+            <div class="welcome">
+                <h1>How can I help you today? ✨</h1>
+
+                <p>
+                    Ask questions about coding, science,
+                    mathematics, technology and more.
+                </p>
+
+                <div class="suggestions">
+
+                    <button class="suggestion">
+                        Explain Artificial Intelligence
+                    </button>
+
+                    <button class="suggestion">
+                        Write a Python program
+                    </button>
+
+                    <button class="suggestion">
+                        Explain machine learning in Kannada
+                    </button>
+
+                    <button class="suggestion">
+                        What are the latest technologies?
+                    </button>
+
+                </div>
+            </div>
+
+        </section>
+
+        <p id="status"></p>
+
+        <form id="chatForm">
+
+            <textarea
+                id="message"
+                placeholder="Ask SmartAI anything..."
+                rows="1"
+                maxlength="10000"
+                required
+            ></textarea>
+
+            <button id="sendButton" type="submit">
+                Send ↑
+            </button>
+
+        </form>
+
+        <p class="disclaimer">
+            AI can make mistakes. Verify important information.
+        </p>
+
+    </main>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
